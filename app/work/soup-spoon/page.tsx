@@ -6,14 +6,20 @@ import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
 import { HomeInteractions } from "@/components/HomeInteractions";
 import { SoupSpoonProof } from "@/components/SoupSpoonProof";
 import { primaryCta } from "@/lib/services";
-import { soupSpoon, soupSpoonHeadlineStats, soupSpoonShots as shot } from "@/lib/soup-spoon";
+import { soupSpoon, soupSpoonHeadlineStats, soupSpoonLeads, soupSpoonShots as shot } from "@/lib/soup-spoon";
 import styles from "./page.module.css";
 
 /* ------------------------------------------------------------------
    Results stay hidden until the client approves them. A value left as null is not shown.
    Website scores and the checks list live in lib/soup-spoon.ts and are public, re-checkable facts.
+   The Google Ads lead count is public as of Dec 14, 2026 (Chuck cleared conversion counts).
+   Quote-request counts, bookings and anything in dollars still wait for the client's OK.
    ------------------------------------------------------------------ */
 const RESULTS = {
+  ads: {
+    period: `${soupSpoonLeads.from} to ${soupSpoonLeads.through}`,
+    trackedLeads: soupSpoonLeads.count as number | null, // conversions recorded in Google Ads; set to null to hide
+  },
   catering: {
     period: "Sep 9 to Oct 13, 2026",
     quoteRequests: null as number | null, // needs Patricia's OK
@@ -89,8 +95,14 @@ function Tiles({ items }: { items: { value: string; label: string }[] }) {
 }
 
 export default function SoupSpoonCaseStudy() {
+  const a = RESULTS.ads;
   const c = RESULTS.catering;
   const w = RESULTS.website;
+
+  const adsTiles = [
+    a.trackedLeads !== null && { value: fmt(a.trackedLeads), label: "catering leads recorded in Google Ads" },
+    a.trackedLeads !== null && { value: fmt(soupSpoonLeads.before), label: "recorded before the page and the tracking were rebuilt" },
+  ].filter(Boolean) as { value: string; label: string }[];
 
   const cateringTiles = [
     c.quoteRequests !== null && { value: fmt(c.quoteRequests), label: "catering quote requests" },
@@ -212,10 +224,11 @@ export default function SoupSpoonCaseStudy() {
           </div>
         </section>
 
-        {(cateringTiles.length > 0 || websiteTiles.length > 0 || TESTIMONIAL) && (
+        {(adsTiles.length > 0 || cateringTiles.length > 0 || websiteTiles.length > 0 || TESTIMONIAL) && (
           <section className={styles.section}>
             <div className={styles.wrap}>
               <h2 className={styles.h2}>The <em>results</em></h2>
+              {adsTiles.length > 0 && <><h3 className={styles.h3}>Google Ads, {a.period}</h3><Tiles items={adsTiles} /><p className={styles.fine}>A lead here is a conversion Google Ads recorded after an ad click, such as a catering quote request. A lead isn’t a booking, and the restaurant counts those.</p></>}
               {cateringTiles.length > 0 && <><h3 className={styles.h3}>Catering, {c.period}</h3><Tiles items={cateringTiles} /></>}
               {websiteTiles.length > 0 && <><h3 className={styles.h3}>Website, {w.period}</h3><Tiles items={websiteTiles} /><p className={styles.fine}>A click on Order isn’t a finished order. Toast counts the orders.</p></>}
               {TESTIMONIAL && <blockquote className={styles.quote}><p>“{TESTIMONIAL.quote}”</p><cite>{TESTIMONIAL.name}, {TESTIMONIAL.role}</cite></blockquote>}

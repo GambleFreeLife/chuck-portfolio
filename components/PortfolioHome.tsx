@@ -6,7 +6,7 @@ import { HomeInteractions } from "@/components/HomeInteractions";
 import { PortfolioVideos } from "@/components/PortfolioVideos";
 import { SoupSpoonProof } from "@/components/SoupSpoonProof";
 import { services, foundingPlacesAvailable, primaryCta } from "@/lib/services";
-import { soupSpoon, soupSpoonShots as shot, soupSpoonSpeedIndex, soupSpoonHeadlineStats } from "@/lib/soup-spoon";
+import { soupSpoon, soupSpoonShots as shot, soupSpoonSpeedIndex, soupSpoonHeadlineStats, soupSpoonLeads } from "@/lib/soup-spoon";
 import s from "./PortfolioHome.module.css";
 
 const asset = "/portfolio/20261004";
@@ -124,7 +124,7 @@ export function PortfolioHome() {
               </div>
             </div>
             <h3>A Google Ads campaign that finds the customers</h3>
-            <p>I built and run the catering campaign that sends Lansing searchers to that page, and it tracks quote requests and phone taps so the ad money can be judged.</p>
+            <p>I built and run the catering campaign that sends Lansing searchers to that page, and it tracks quote requests and phone taps so the ad money can be judged. Through {soupSpoonLeads.through}, the account recorded {soupSpoonLeads.count} leads, where it had recorded none before the page and the tracking were rebuilt.</p>
           </article>
           <article className={s.jobCard}>
             <div className={s.jobVisual}><Image className={s.jobShot} src={shot.menuAfter.src} width={shot.menuAfter.width} height={shot.menuAfter.height} alt={shot.menuAfter.alt} sizes="(max-width: 800px) 90vw, 400px" /></div>

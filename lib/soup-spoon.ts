@@ -1,7 +1,8 @@
 // Verified Soup Spoon Cafe facts shared by the homepage and the case study.
 // Before: the old site, checked Oct 16, 2026 (archived on the Wayback Machine).
 // After: the live site, checked Oct 19 and 20, 2026.
-// Website scores only. Sales, leads and ad spend stay off the site until the client approves them.
+// Website scores, plus the Google Ads lead count that Chuck cleared for public use on Dec 14, 2026.
+// Sales, bookings, ad spend and cost per lead stay off the site until the client approves them.
 
 export const soupSpoon = {
   name: "Soup Spoon Cafe",
@@ -54,9 +55,14 @@ export const soupSpoonChecks = [
   { item: "Image descriptions", before: "0 of 51 images", after: "Every image" },
 ] as const;
 
+// Conversions recorded by the catering campaign's Google Ads account, Aug 23 to Nov 22, 2026 (read Nov 22).
+// A lead here is a tracked conversion after an ad click. It is not a booking.
+// Before the catering page and the tracking were rebuilt in September, the account had recorded none.
+export const soupSpoonLeads = { before: 0, count: 20, from: "Aug 23", through: "Nov 22, 2026" } as const;
+
 export const soupSpoonHeadlineStats = [
+  { value: `${soupSpoonLeads.before} → ${soupSpoonLeads.count}`, label: "Catering leads recorded in Google Ads, through Nov 22" },
   { value: "77 → 100", label: "Google SEO score" },
-  { value: "77 → 100", label: "Accessibility score" },
   { value: "7.3 → 3.3 s", label: "Time for the page to fill in on a phone" },
   { value: "1 → 4", label: "One-tap actions on the first phone screen" },
 ] as const;
