@@ -17,19 +17,21 @@ function Gauge({ label, before, after }: { label: string; before: number; after:
   </figure>;
 }
 
-/** Google scores and the checked list for Soup Spoon, styled for a dark section. */
-export function SoupSpoonProof({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }) {
-  const Heading = headingLevel;
+/** Google's scores for Soup Spoon, styled for a dark section. */
+export function SoupSpoonScores() {
   return <>
     <div className={s.gauges}>{soupSpoonScores.map(score => <Gauge key={score.label} {...score} />)}</div>
-    <p className={s.note}>{soupSpoonScoreNote} <a href={soupSpoon.pageSpeedUrl} target="_blank" rel="noopener noreferrer">Run the test yourself <span aria-hidden="true">↗</span></a></p>
-    <div className={s.checks}>
-      <Heading>Eight things a customer, or Google, would notice</Heading>
-      <table>
-        <thead><tr><th scope="col">What I checked</th><th scope="col">Old site</th><th scope="col">New site</th></tr></thead>
-        <tbody>{soupSpoonChecks.map(row => <tr key={row.item}><th scope="row">{row.item}</th><td className={s.oldCell}>{row.before}</td><td className={s.newCell}>{row.after}</td></tr>)}</tbody>
-      </table>
-      <p className={s.note}>Old site checked Oct 16, 2026, and every page of the new site checked Oct 20, 2026. <a href={soupSpoon.archiveUrl} target="_blank" rel="noopener noreferrer">See the old site on the Internet Archive <span aria-hidden="true">↗</span></a></p>
-    </div>
+    <p className={s.note}>{soupSpoonScoreNote} <a href={soupSpoon.pageSpeedUrl} target="_blank" rel="noopener noreferrer">Run the test yourself</a></p>
   </>;
+}
+
+/** What was checked on the old site and the new one. */
+export function SoupSpoonChecks() {
+  return <div className={s.checks}>
+    <table>
+      <thead><tr><th scope="col">What I checked</th><th scope="col">Old site</th><th scope="col">New site</th></tr></thead>
+      <tbody>{soupSpoonChecks.map(row => <tr key={row.item}><th scope="row">{row.item}</th><td className={s.oldCell}>{row.before}</td><td className={s.newCell}>{row.after}</td></tr>)}</tbody>
+    </table>
+    <p className={s.note}>Old site checked Oct 16, 2026, and every page of the new site checked Oct 20, 2026. <a href={soupSpoon.archiveUrl} target="_blank" rel="noopener noreferrer">See the old site on the Internet Archive</a></p>
+  </div>;
 }

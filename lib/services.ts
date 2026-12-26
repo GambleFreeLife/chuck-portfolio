@@ -1,32 +1,42 @@
-// Update only when an outside website client's qualifying deposit is accepted.
-export const foundingPlacesAvailable = 3;
-export const primaryCta = "Get 3 free fixes for your website";
+// Prices and packages. Change a price here and it changes on the homepage and on /websites.
+export const primaryCta = "Get my free website review";
+
 export const services = [
   {
-    id: "landing-page", title: "Landing Page", price: "$750", foundingPrice: "$550",
-    label: "One offer. One clear next step.",
-    description: "One page built to turn ad, email, or social traffic into calls and inquiries.",
-    items: ["1 page, up to 6 sections; copy from your intake", "Mobile and desktop layouts", "Spam-protected form and/or click-to-call", "GA4: successful forms and phone-link clicks", "Title, description and social preview image", "1 revision round"],
-    timing: "First preview in 3 business days", cta: "Start with Landing Page", featured: false,
+    id: "landing-page", title: "Landing page", price: "$550",
+    label: "For one offer or one ad",
+    description: "One page that turns visitors from an ad, an email or social media into calls.",
+    items: ["One page, up to 6 sections", "I write the words from your details", "Looks right on phones and computers", "A contact form with spam protection, or tap to call", "Tracking for form requests and taps to call", "One round of changes"],
+    timing: "First preview in 3 business days", cta: "Start a landing page", featured: false,
   },
   {
-    id: "business-website", title: "Business Website", price: "$1,950", foundingPrice: "$1,450",
-    label: "Best fit for most local service businesses",
-    description: "A complete website that makes your services easy to understand.",
-    items: ["Up to 5 pages with a consistent design", "Copy from your business details", "Mobile layouts and spam-protected form", "On-page SEO and LocalBusiness schema", "GA4: successful forms, phone and email clicks", "2 revision rounds and a handoff"],
-    timing: "First preview in 7 business days", cta: "Start with Business Website", featured: true,
+    id: "business-website", title: "Business website", price: "$1,250",
+    label: "Best fit for most local businesses",
+    description: "A complete website that makes it easy to understand what you do and hire you.",
+    items: ["Up to 5 pages", "I write the words from your details", "Looks right on phones and computers", "A contact form with spam protection", "Set up for Google search, with your business details", "Tracking for forms, calls and emails", "Two rounds of changes, and I show you how to run it"],
+    timing: "First preview in 7 business days", cta: "Start a website", featured: true,
   },
   {
-    id: "website-ads", title: "Website + Google Ads Launch", price: "$3,250", foundingPrice: "$2,450",
-    label: "Ready for paid traffic",
-    description: "A website and a focused Search campaign built together.",
-    items: ["Everything in Business Website", "1 Search campaign, up to 3 ad groups", "Keyword research, ad copy and negatives", "Google Ads conversions linked to GA4", "15-30 sec brand video from your assets: 1 format, 1 revision, no filming", "30-day review with written recommendations"],
-    timing: "First website preview in 10 business days", cta: "Start with Website + Google Ads Launch", featured: false,
+    id: "website-ads", title: "Website and Google Ads", price: "$1,950",
+    label: "For getting found right away",
+    description: "A website and a Google Ads campaign, built to work together.",
+    items: ["Everything in the business website", "One Google Search campaign, up to 3 ad groups", "Keywords, ad writing and blocked searches", "Tracking that ties your ads to calls and forms", "One 15 to 30 second video from your photos or clips, with one round of changes and no filming", "A written review after 30 days"],
+    timing: "First website preview in 10 business days", cta: "Start a website and ads", featured: false,
   },
 ] as const;
+
+export const monthly = [
+  { id: "ads-management", title: "Google Ads", price: "$300 a month", text: "I pick the searches, set the bids and budget, and send you a report on calls and leads each month. This covers up to $3,000 a month in ads. Above that, I’ll quote it.", cta: "Ask about Google Ads" },
+  { id: "email-campaigns", title: "Email campaigns", price: "$240 a month", text: "Two emails a month in the tool you already use. I write them, design them, send them and tell you how they did.", cta: "Ask about email" },
+] as const;
+
+// Every id here stays valid, because old links and emails still use them.
 export const serviceLabels: Record<string, string> = {
-  "free-review": "3 free website fixes",
+  "free-review": "Free website review",
   ...Object.fromEntries(services.map(service => [service.id, service.title])),
-  "ads-management": "Google Ads management", "email-campaigns": "Email campaigns",
-  "short-video": "Short-form video", "brand-video": "One-off brand video", "focused-help": "Focused fixes",
+  "ads-management": "Google Ads", "email-campaigns": "Email campaigns",
+  "short-video": "Video", "brand-video": "Video", "focused-help": "A small fix",
 };
+/** What the form offers. The two old video services are now one choice. */
+export const serviceChoices = Object.entries(serviceLabels).filter(([id]) => id !== "brand-video");
+export const formChoice = (offer: string) => offer === "brand-video" ? "short-video" : Object.hasOwn(serviceLabels, offer) ? offer : "free-review";

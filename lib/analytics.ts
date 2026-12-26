@@ -1,5 +1,5 @@
 type EventData = { location?: string; offer?: string; method?: string; label?: string; tier?: string; video?: string; project?: string };
-const events = new Set(["generate_lead", "cta_click", "select_tier", "email_click", "video_play", "case_study_click"]);
+const events = new Set(["generate_lead", "sample_idea", "cta_click", "select_tier", "email_click", "video_play", "case_study_click"]);
 export const analyticsPreferenceKey = "portfolio-analytics-v1";
 // Google treats even debug_mode:false as debug traffic. Omit it on production.
 export function analyticsEnvironment(hostname: string) {

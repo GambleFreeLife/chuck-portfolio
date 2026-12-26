@@ -60,8 +60,11 @@ export const soupSpoonChecks = [
 // Before the catering page and the tracking were rebuilt in September, the account had recorded none.
 export const soupSpoonLeads = { before: 0, count: 20, from: "Aug 23", through: "Nov 22, 2026" } as const;
 
+// The lead count isn't on the live site yet. Change this to true to show it on the case study.
+export const showLeads: boolean = false;
+
 export const soupSpoonHeadlineStats = [
-  { value: `${soupSpoonLeads.before} → ${soupSpoonLeads.count}`, label: "Catering leads recorded in Google Ads, through Nov 22" },
+  ...(showLeads ? [{ value: `${soupSpoonLeads.before} → ${soupSpoonLeads.count}`, label: "Catering leads recorded in Google Ads, through Nov 22" }] : []),
   { value: "77 → 100", label: "Google SEO score" },
   { value: "7.3 → 3.3 s", label: "Time for the page to fill in on a phone" },
   { value: "1 → 4", label: "One-tap actions on the first phone screen" },

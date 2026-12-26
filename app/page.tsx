@@ -1,3 +1,4 @@
+import { sans } from "@/app/fonts";
 import { PortfolioHome } from "@/components/PortfolioHome";
 import type { Metadata } from "next";
 
@@ -10,6 +11,6 @@ const structuredData = {
   ],
 };
 
-export default function HomePage() {
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} /><PortfolioHome /></>;
+export default function Page() {
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} /><div className={sans.variable}><PortfolioHome /></div></>;
 }

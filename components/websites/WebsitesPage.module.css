@@ -1,0 +1,48 @@
+/* Only what /websites adds to components/site/site.module.css. */
+.stage{background:var(--blue);color:#fff}.stage :focus-visible{outline-color:var(--gold)}
+section.stage.stage.stage{padding:0}
+.body{display:grid;gap:32px;padding-block:20px 48px}
+.words{display:grid;gap:20px;align-content:center}.words p{font-size:20px;max-width:32em}
+.actions{display:grid;gap:12px;margin-top:4px}
+.actions a:last-child:hover{background:#fff;color:var(--blue)}
+.screen{border-radius:20px;overflow:hidden;background:var(--navy);box-shadow:0 0 0 6px var(--navy),0 32px 64px -20px rgb(8 14 60/.8)}
+.screen img{width:100%;border-radius:14px}.screen figcaption{padding:8px 12px 4px;font-size:16px;font-weight:500}
+
+.packages{display:grid;gap:20px;margin-top:32px}
+.packages article{display:grid;gap:12px;align-content:start;padding:24px 20px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.packages .featured{border-color:transparent;box-shadow:0 0 0 3px var(--gold)}
+.label{color:var(--blue);font-weight:600;font-size:17px;line-height:1.3}
+.packages p:not(.label,.price,.timing){color:var(--soft)}
+.price{font-size:40px;font-weight:500;letter-spacing:-.035em;line-height:1}
+.packages ul{display:grid;gap:8px;align-content:start;padding-top:16px;border-top:1px solid var(--line)}
+.packages li{display:grid;grid-template-columns:20px 1fr;gap:12px;line-height:1.4}
+.packages li::before{content:"";width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.500 12.500 3.800 3.800 7.200-8'/%3E%3C/svg%3E") center/100%}
+.timing{font-weight:600}
+.packages a{margin-top:8px}.packages article:not(.featured) a:hover,.monthly article a:last-child:not(:first-child):hover{text-decoration:underline}
+.terms{display:grid;gap:20px;margin-top:40px}.terms dt{font-size:20px;font-weight:600}.terms dd{color:var(--soft);max-width:34em}
+.small{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);color:var(--soft)}.small strong{color:var(--ink)}
+
+.ads{width:100%;margin-top:12px;border-radius:20px;overflow:hidden;background:#0a0c14;color:#fff}.ads img{width:100%}.ads figcaption{padding:4px 20px 16px;font-size:16px;font-weight:500}
+.monthly{display:grid;gap:20px;align-content:start}.monthly article{display:grid;gap:12px;justify-items:start;padding:24px 20px;border-radius:20px;background:#fff}
+.monthly article>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;width:100%}
+.monthPrice{font-size:24px;font-weight:600;letter-spacing:-.02em}.monthly p:not(.monthPrice){color:var(--soft);max-width:34em}
+
+.dark{background:var(--navy);color:#fff}.dark :focus-visible{outline-color:var(--gold)}.dark div>p{color:#d5d9ea}
+.checks{margin:32px 0 16px;border-block:1px solid rgb(255 255 255/.25)}
+.checks summary,.questions summary{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:64px;padding-block:12px;font-size:20px;font-weight:600;cursor:pointer;list-style:none}
+:is(.checks,.questions) summary::-webkit-details-marker{display:none}
+:is(.checks,.questions) summary::after{content:"+";font-size:24px;font-weight:400}:is(.checks,.questions details)[open]>summary::after{content:"\2212"}
+
+.more{display:grid;gap:40px;margin-top:24px}.more article{display:grid;gap:8px;align-content:start;justify-items:start}.more :is(img,video){width:100%;border-radius:14px;margin-bottom:8px;background:var(--navy)}.more p{color:var(--soft)}
+.more video{aspect-ratio:16/9}.more .tall video{width:min(260px,72vw);aspect-ratio:9/16}
+.questions details{border-top:1px solid var(--line)}.questions details p{color:var(--soft);max-width:38em;padding-bottom:24px}
+
+@media(min-width:900px){
+  .body{grid-template-columns:5fr 6fr;gap:64px;align-items:center;padding-block:40px 88px}
+  .stage.stage.stage h1{font-size:clamp(48px,4.6vw,64px)}
+  .actions{display:flex;flex-wrap:wrap}
+  .packages{grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}.packages article{grid-row:span 7;grid-template-rows:subgrid;padding:32px}
+  .terms{grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}
+  .monthly article{padding:32px}
+  .more{grid-template-columns:4fr 4fr 2fr;gap:40px;margin-top:48px}.more video{aspect-ratio:16/9}.more .tall video{width:100%}
+}
