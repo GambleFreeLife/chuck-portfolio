@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import { choices, projects } from "../lib/home.ts";
 import { movedSection } from "../lib/legacy-links.ts";
 import { formChoice, monthly, serviceChoices, services } from "../lib/services.ts";
-import { prices as videoPrices } from "../lib/video-offer.ts";
+import { dollars, packages } from "../lib/video-offer.ts";
 
 describe("Old homepage links", () => {
   it("send each section that moved to the page that has it now", () => {
@@ -35,7 +35,7 @@ describe("Homepage prices and pictures", () => {
     const [websites, ads, video] = choices;
     assert.equal(websites.price, `From ${services[0].price}`);
     assert.equal(ads.price, `From ${monthly[0].price}`);
-    assert.ok(videoPrices.options.some(option => video.price === `From ${option.price}`));
+    assert.equal(video.price, `From ${dollars(packages[0].cents)}`);
   });
   it("point at pictures that exist", () => { for (const { src } of [...choices.map(choice => choice.image), ...projects.flatMap(project => project.shots)]) assert.ok(existsSync(`public${src}`), src); });
 });

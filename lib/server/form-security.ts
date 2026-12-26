@@ -50,7 +50,7 @@ export async function readFormPayload(request: Request): Promise<Record<string, 
 }
 
 const attempts = new Map<string, { count: number; until: number }>();
-export function isFormRateLimited(request: Request): boolean {
+export function isFormRateLimited(request: Request, limit = 6): boolean {
   const now = Date.now();
   for (const [key, entry] of attempts) if (entry.until <= now) attempts.delete(key);
   const ip = request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
@@ -61,5 +61,5 @@ export function isFormRateLimited(request: Request): boolean {
     attempts.set(key, { count: 1, until: now + 600_000 });
     return false;
   }
-  return ++current.count > 6;
+  return ++current.count > limit;
 }

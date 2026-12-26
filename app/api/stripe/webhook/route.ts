@@ -4,6 +4,8 @@ import { sendLandingPagePaymentEmails, sendVideoOrderPaymentEmails } from "@/lib
 import { getRequiredEnv } from "@/lib/server/env";
 import { getStripe } from "@/lib/server/stripe";
 import { getSupabaseAdmin } from "@/lib/server/supabase";
+import { isVideoPurchase, readPurchase } from "@/lib/server/video-checkout";
+import { sendVideoPurchaseEmails } from "@/lib/server/video-purchase-email";
 
 export const runtime = "nodejs";
 
@@ -26,6 +28,20 @@ export async function POST(request: Request) {
 
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
+
+    if (isVideoPurchase(session)) {
+      const purchase = readPurchase(session);
+      if (!purchase) return NextResponse.json({ received: true });
+      try {
+        await sendVideoPurchaseEmails(purchase, new Date(event.created * 1000));
+        return NextResponse.json({ received: true });
+      } catch (error) {
+        // These emails are how Chuck learns about the order. An error here makes Stripe try again for up to 3 days.
+        console.error("Video purchase emails failed.", session.id, error instanceof Error ? error.message : "Unknown error");
+        return NextResponse.json({ error: "The order emails could not be sent." }, { status: 500 });
+      }
+    }
+
     const intakeId = session.metadata?.intake_id;
     const videoOrderId = session.metadata?.video_order_id;
     const isSmokeTest =

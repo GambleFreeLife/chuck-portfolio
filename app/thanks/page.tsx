@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import s from "../privacy/privacy.module.css";
+import { DocPage } from "@/components/site/DocPage";
 
 export const metadata: Metadata = {
   title: "Next steps | Chuck Baryames",
@@ -9,9 +9,7 @@ export const metadata: Metadata = {
 
 export default function ThanksPage() {
   return (
-    <main className={s.page}>
-      <div className={s.content}>
-        <a className={s.back} href="/">← Chuck Baryames</a>
+    <DocPage>
         <h1>Thanks. Here’s what happens next.</h1>
         <p>If you just completed checkout, Stripe shows your payment confirmation. I’ll review the order and reply personally within 2 business days.</p>
         <h2>First, confirm the project details</h2>
@@ -22,9 +20,6 @@ export default function ThanksPage() {
         <h2>Need help with your order?</h2>
         <p>Email <a href="mailto:chuck@chuckbaryames.com">chuck@chuckbaryames.com</a> with your business name and the email used at checkout. Please leave card details out of your message.</p>
         <p>This page explains next steps. Your payment status is confirmed by Stripe.</p>
-        <a className={s.back} href="/">Return to the website →</a>
-        <p><a href="/privacy">Privacy policy</a></p>
-      </div>
-    </main>
+    </DocPage>
   );
 }

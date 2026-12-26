@@ -1,5 +1,5 @@
 import { monthly, services } from "./services.ts";
-import { prices as videoPrices } from "./video-offer.ts";
+import { dollars, packages } from "./video-offer.ts";
 
 // Every word on the homepage. Chuck approved these on Dec 25, 2026.
 export const home = {
@@ -15,7 +15,7 @@ export const choices = [
     image: { src: "/home/baryames.webp", width: 1400, height: 766, alt: "The Baryames Cleaners website, with a store, a delivery van and a button to start free pickup" } },
   { id: "google-ads", name: "Google Ads", price: `From ${monthly[0].price}`, text: "Reach people nearby who are searching for what you sell.", extra: "You also pay Google for the ads.", link: "See Google Ads", href: "/websites#google-ads", shows: "Two real ads I run",
     image: { src: "/home/ads.webp", width: 1400, height: 766, alt: "Two Google ads I run: tailoring for Baryames Cleaners and boxed lunches for Soup Spoon Cafe" } },
-  { id: "video", name: "Video", price: `From ${cheapest(videoPrices.options)}`, text: "Send one sentence or a rough clip. Get a finished video back.", link: "See One Prompt Video", href: "/video", shows: "From my black hole video",
+  { id: "video", name: "Video", price: `From ${dollars(packages[0].cents)}`, text: "Send one sentence or a rough clip. Get a finished video back.", link: "See One Prompt Video", href: "/video", shows: "From my black hole video",
     image: { src: "/home/black-hole.webp", width: 1600, height: 1000, alt: "An astronaut floating in front of a glowing black hole, from my first One Prompt Video" } },
 ] as const;
 

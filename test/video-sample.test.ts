@@ -49,8 +49,8 @@ describe("Free video sample requests", () => {
 });
 
 describe("Sample due date", () => {
-  for (const [now, due] of [["2026-12-28T15:00:00Z", "Tuesday, December 29"], ["2026-12-26T01:00:00Z", "Monday, December 28"], ["2026-12-27T15:00:00Z", "Monday, December 28"], ["2026-12-29T03:30:00Z", "Tuesday, December 29"]])
-    it(`${now} is due ${due}`, () => assert.equal(rules.sampleDueDate(new Date(now)), due));
+  for (const [now, due] of [["2026-12-28T15:00:00Z", "Tuesday, December 29"], ["2026-12-26T01:00:00Z", "Monday, December 28"], ["2026-12-27T15:00:00Z", "Monday, December 28"], ["2026-12-29T03:30:00Z", "Tuesday, December 29"], ["2026-12-31T18:00:00Z", "Monday, January 4"], ["2026-12-24T18:00:00Z", "Monday, December 28"], ["2027-05-28T15:00:00Z", "Tuesday, June 1"], ["2027-09-03T15:00:00Z", "Tuesday, September 7"], ["2026-11-25T15:00:00Z", "Friday, November 27"]])
+    it(`${now} is due ${due}`, () => assert.equal(rules.nextBusinessDay(new Date(now)), due));
 });
 
 describe("What the video page promises", () => {

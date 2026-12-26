@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "Video order received | Chuck Baryames", robots: { index: false, follow: false } };
+
 export default function VideoThankYouPage() {
   const fromEmail = process.env.REPLY_TO_EMAIL ?? "chuck@chuckbaryames.com";
 

@@ -7,7 +7,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "next build",
     "start": "next start",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types --test test/intake.test.ts test/security-config.test.ts test/audit-route.test.ts test/video-sample.test.ts test/site-pages.test.ts",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types --test test/intake.test.ts test/security-config.test.ts test/audit-route.test.ts test/video-sample.test.ts test/site-pages.test.ts test/video-checkout.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "repository": {

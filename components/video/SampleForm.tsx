@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Turnstile } from "@/components/Turnstile";
+import site from "@/components/site/site.module.css";
 import { trackEvent } from "@/lib/analytics";
 import { getLeadContext } from "@/lib/lead-context";
 import { offer, sampleArrives } from "@/lib/video-offer";
@@ -61,7 +62,7 @@ export function SampleForm({ location }: { location: "hero" | "end" }) {
     finally { inFlight.current = false; setSending(false); setToken(""); setResetKey(value => value + 1); }
   }
 
-  if (step === "done") return <div className={s.sent} role="status" tabIndex={-1} ref={done}><strong>Got it. Your free sample is next.</strong><p>It will be in your inbox {sampleArrives}. Check your spam folder if you don’t see it.</p></div>;
+  if (step === "done") return <div className={s.sent} role="status" tabIndex={-1} ref={done}><strong>Got it. Your free sample is next.</strong><p>It will be in your inbox {sampleArrives}. Check your spam folder if you don’t see it.</p><p>Don’t want to wait? <a href="#prices" data-track="cta_click" data-label="buy now" data-location={`sample_${location}`}>Order the whole video now</a>.</p></div>;
 
   return <form className={s.form} onSubmit={step === "idea" ? next : send} aria-busy={sending} noValidate>
     <noscript>This form needs JavaScript. Please email chuck@chuckbaryames.com with your idea.</noscript>
@@ -69,7 +70,7 @@ export function SampleForm({ location }: { location: "hero" | "end" }) {
       <div className={s.box}>
         <label htmlFor={id("idea")}>{ask[kind].label}</label>
         <input ref={ideaInput} id={id("idea")} name="idea" value={idea} maxLength={500} autoComplete="off" placeholder={ask[kind].placeholder} aria-invalid={Boolean(error)} aria-describedby={error ? id("error") : undefined} onChange={event => { setIdea(event.target.value); setError(""); }} />
-        <button type="submit" className={s.main}>Get my free sample</button>
+        <button type="submit" className={site.main}>Get my free sample</button>
       </div>
       <p className={s.note}><span>{offer.promise}</span><button type="button" className={s.swap} onClick={swap}>{ask[kind].other}</button></p>
     </> : <div className={s.details} ref={details} tabIndex={-1}>
@@ -78,7 +79,7 @@ export function SampleForm({ location }: { location: "hero" | "end" }) {
       <label className={s.email} htmlFor={id("email")}>Where should I send it?<input id={id("email")} name="email" type="email" value={email} maxLength={160} autoComplete="email" placeholder="you@email.com" onChange={event => { setEmail(event.target.value); setError(""); }} /></label>
       <label className={s.trap} aria-hidden="true">Company website<input name="companyWebsite" tabIndex={-1} autoComplete="off" value={trap} onChange={event => setTrap(event.target.value)} /></label>
       <Turnstile action="video_sample" onToken={setToken} resetKey={resetKey} />
-      <button type="submit" className={s.main} disabled={sending}>{sending ? "Sending..." : "Send my free sample"}</button>
+      <button type="submit" className={site.main} disabled={sending}>{sending ? "Sending..." : "Send my free sample"}</button>
       <p className={s.small}>You’ll also get my newsletter about making videos like this. Unsubscribe any time. <a href="/privacy">Privacy policy</a></p>
     </div>}
     {error && <p className={s.error} role="alert" id={id("error")}>{error}</p>}

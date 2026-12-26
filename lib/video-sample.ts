@@ -33,10 +33,19 @@ export function checkSampleRequest(value: Record<string, unknown>): Result {
   return { ok: true, data: { kind, idea: idea.idea, purpose: purpose as Purpose, email } };
 }
 
-/** The next weekday in Michigan. Holidays are not skipped. */
-export function sampleDueDate(now: Date): string {
+/** The big US holidays when nobody expects a delivery. `day` is at noon UTC. */
+function isHoliday(day: Date): boolean {
+  const month = day.getUTCMonth() + 1, date = day.getUTCDate(), weekday = day.getUTCDay(), week = Math.ceil(date / 7);
+  return [[1, 1], [7, 4], [12, 25]].some(([m, d]) => month === m && date === d)
+    || (month === 5 && weekday === 1 && date > 24) // Memorial Day
+    || (month === 9 && weekday === 1 && week === 1) // Labor Day
+    || (month === 11 && weekday === 4 && week === 4); // Thanksgiving
+}
+
+/** The next working day in Michigan, such as "Tuesday, December 29". */
+export function nextBusinessDay(now: Date): string {
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Detroit", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
   const day = new Date(`${today}T12:00:00Z`);
-  do day.setUTCDate(day.getUTCDate() + 1); while (day.getUTCDay() === 0 || day.getUTCDay() === 6);
+  do day.setUTCDate(day.getUTCDate() + 1); while (day.getUTCDay() === 0 || day.getUTCDay() === 6 || isHoliday(day));
   return new Intl.DateTimeFormat("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric" }).format(day);
 }

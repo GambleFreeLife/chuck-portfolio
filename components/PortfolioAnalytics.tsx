@@ -37,7 +37,7 @@ export function PortfolioAnalytics() {
     const expected = knownCampaigns[context.campaign];
     const campaign = expected && expected[0] === context.source && expected[1] === context.medium ? { campaign_source: context.source, campaign_medium: context.medium, campaign_name: context.campaign } : {};
     let referrer = "";
-    try { referrer = document.referrer ? new URL(document.referrer).origin : ""; } catch { /* Optional. */ }
+    try { referrer = document.referrer ? new URL(document.referrer).origin : ""; if (referrer === "https://checkout.stripe.com") referrer = ""; /* Coming back from paying isn't a new source. */ } catch { /* Optional. */ }
     window.gtag("set", { page_location: pageUrl, page_referrer: referrer });
     window.gtag("event", "page_view", { page_location: pageUrl, page_referrer: referrer, page_title: document.title, ...campaign });
   }, [enabled, pathname]);

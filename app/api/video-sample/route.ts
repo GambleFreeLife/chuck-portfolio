@@ -5,7 +5,7 @@ import { getRequiredEnv } from "@/lib/server/env";
 import { FormRequestError, isFormRateLimited, readFormPayload } from "@/lib/server/form-security";
 import { getResend } from "@/lib/server/resend";
 import { verifyTurnstile } from "@/lib/server/turnstile";
-import { checkSampleRequest, purposes, sampleDueDate } from "@/lib/video-sample";
+import { checkSampleRequest, purposes, nextBusinessDay } from "@/lib/video-sample";
 
 export const runtime = "nodejs";
 
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     const result = await getResend().emails.send({
       from: getRequiredEnv("FROM_EMAIL"), to: getRequiredEnv("ADMIN_EMAIL"), replyTo: checked.data.email,
       subject: `Free video sample: ${purposes[checked.data.purpose]}`,
-      react: VideoSampleEmail({ request: checked.data, due: sampleDueDate(new Date()), context: normalizeLeadContext(payload.context) }),
+      react: VideoSampleEmail({ request: checked.data, due: nextBusinessDay(new Date()), context: normalizeLeadContext(payload.context) }),
     }, submissionId ? { idempotencyKey: `video-sample/${submissionId}` } : undefined);
     if (result.error) throw new Error("Notification failed");
     return respond({ ok: true });
