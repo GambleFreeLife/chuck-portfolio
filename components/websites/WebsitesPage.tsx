@@ -1,18 +1,15 @@
-import Image from "next/image";
 import { HomeInteractions } from "@/components/HomeInteractions";
-import { PortfolioVideo } from "@/components/PortfolioVideos";
+import { AdResults } from "@/components/AdResults";
+import { ArtPicture } from "@/components/ArtPicture";
+import { SoupSpoonSlider } from "@/components/SoupSpoonSlider";
 import { SoupSpoonChecks, SoupSpoonScores } from "@/components/SoupSpoonProof";
 import { ReviewSection, StickyReview } from "@/components/site/ReviewSection";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { choices } from "@/lib/home";
 import { monthly, primaryCta, services } from "@/lib/services";
-import { ads, intro, pricing, questions, results } from "@/lib/websites";
+import { ads, intro, more, pricing, questions, results } from "@/lib/websites";
 import site from "@/components/site/site.module.css";
 import s from "./WebsitesPage.module.css";
-
-const [website, google] = choices;
-const media = "/portfolio/20261004";
 
 export function WebsitesPage() {
   return <div className={site.page} id="top">
@@ -23,7 +20,14 @@ export function WebsitesPage() {
         <div className={s.words}><h1>{intro.title}</h1><p>{intro.text}</p>
           <div className={s.actions}><a className={site.main} href="#pricing" data-track="cta_click" data-label="see prices" data-location="hero">See prices</a><a className={site.line} href="?offer=free-review#audit" data-track="cta_click" data-label="free website review" data-location="hero" data-offer="free-review">{primaryCta}</a></div>
         </div>
-        <figure className={s.screen}><Image src={website.image.src} width={website.image.width} height={website.image.height} alt={website.image.alt} sizes="(max-width: 899px) 94vw, 640px" preload fetchPriority="high" /><figcaption>{website.shows}</figcaption></figure>
+        <SoupSpoonSlider className={s.compare} first wideSizes="(max-width: 1312px) 52vw, 680px" />
+      </div></section>
+
+      <section className={s.dark} id="results"><div className={site.wrap}>
+        <div className={site.say}><h2>{results.title}</h2><p>{results.text}</p></div>
+        <SoupSpoonScores />
+        <details className={s.checks}><summary>See the eight things I checked</summary><SoupSpoonChecks /></details>
+        <a className={site.go} href="/work/soup-spoon" data-track="case_study_click" data-project="soup-spoon" data-location="results">{results.link}</a>
       </div></section>
 
       <section id="pricing"><div className={site.wrap}>
@@ -41,25 +45,16 @@ export function WebsitesPage() {
         <p className={s.small}><strong>{pricing.small.title}</strong> {pricing.small.text} <a href="?offer=focused-help#audit" data-track="cta_click" data-offer="focused-help" data-label="small fix" data-location="pricing">{pricing.small.link}</a></p>
       </div></section>
 
-      <section className={site.tint} id="google-ads"><div className={`${site.wrap} ${site.split}`}>
-        <div className={site.say}><h2>{ads.title}</h2><p>{ads.text}</p><figure className={s.ads}><Image src={google.image.src} width={google.image.width} height={google.image.height} alt={google.image.alt} sizes="(max-width: 899px) 94vw, 500px" /><figcaption>{google.shows}</figcaption></figure></div>
+      <section className={site.tint} id="google-ads"><div className={site.wrap}>
+        <div className={site.say}><h2>{ads.title}</h2><p>{ads.text}</p></div>
+        <div className={s.numbers}><AdResults /></div>
         <div className={s.monthly}>{monthly.map(item => <article key={item.id}><div><h3>{item.title}</h3><p className={s.monthPrice}>{item.price}</p></div><p>{item.text}</p><a className={item.id === "ads-management" ? site.main : site.line} href={`?offer=${item.id}#audit`} data-track="cta_click" data-offer={item.id} data-label={item.title} data-location="monthly">{item.cta}</a></article>)}<p>{ads.note}</p></div>
       </div></section>
 
-      <section className={s.dark} id="results"><div className={site.wrap}>
-        <div className={site.say}><h2>{results.title}</h2><p>{results.text}</p></div>
-        <SoupSpoonScores />
-        <details className={s.checks}><summary>See the eight things I checked</summary><SoupSpoonChecks /></details>
-        <a className={site.go} href="/work/soup-spoon" data-track="case_study_click" data-project="soup-spoon" data-location="results">{results.link}</a>
-      </div></section>
-
       <section id="more-work"><div className={site.wrap}>
-        <h2>More of my work</h2>
-        <div className={s.more}>
-          <article><Image src={`${media}/recovery-desktop.webp`} width={1200} height={833} alt="The Bet on Recovery website on a computer" sizes="(max-width: 899px) 94vw, 560px" /><h3>Bet on Recovery</h3><p>My own project. I designed, wrote and built the whole site.</p><a className={site.go} href="https://betonrecovery.org/" target="_blank" rel="noopener noreferrer" data-track="case_study_click" data-project="recovery" data-location="work">Visit the site</a></article>
-          <article><PortfolioVideo id="wash-fold" title="Baryames wash and fold video" src="/portfolio/video/wash-fold-horizontal.mp4" poster="/portfolio/video/wash-fold-horizontal-poster.jpg" captions={`${media}/wash-fold.vtt`} /><h3>Baryames wash and fold</h3><p>A short video that explains the service. Any offer in it is from the original ad.</p></article>
-          <article className={s.tall}><PortfolioVideo id="tailoring" title="Baryames tailoring video" src={`${media}/tailoring.mp4`} poster="/home/tailoring.webp" captions={`${media}/tailoring.vtt`} /><h3>Baryames tailoring</h3><p>A tall video for Facebook and Instagram. Any offer in it is from the original ad.</p></article>
-        </div>
+        <h2>{more.title}</h2>
+        <div className={s.more}>{more.items.map(item => <article key={item.id}><a className={s.shot} href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${item.name}`} data-track="case_study_click" data-project={item.id} data-location="work_picture"><ArtPicture wide={item.wide} narrow={item.narrow} alt={item.alt} wideSizes="(max-width: 1312px) 44vw, 570px" narrowSizes="92vw" /></a><h3>{item.name}</h3><p>{item.text}</p><a className={site.go} href={item.href} target="_blank" rel="noopener noreferrer" data-track="case_study_click" data-project={item.id} data-location="work">Visit the site</a></article>)}</div>
+        <p className={s.small}>{more.video.text} <a href={more.video.href} data-track="cta_click" data-label="see videos" data-location="work">{more.video.link}</a></p>
       </div></section>
 
       <section className={site.tint} id="faq"><div className={`${site.wrap} ${site.split}`}>

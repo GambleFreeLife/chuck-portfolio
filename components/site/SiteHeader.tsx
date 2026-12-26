@@ -19,8 +19,16 @@ export function SiteHeader({ onBlue = false, video = false, reviewHref = review.
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null), root = useRef<HTMLElement>(null);
   const pathname = usePathname();
+  // Websites and Google Ads share a page, so the menu marks the part that was asked for.
+  const [hash, setHash] = useState("");
+  useEffect(() => {
+    const sync = () => setHash(window.location.hash);
+    sync(); window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, [pathname]);
+  const here = links.some(link => link.href === pathname + hash) ? pathname + hash : pathname;
   const { label, ...cta } = video ? sample : { ...review, href: reviewHref };
-  const menu = links.map(link => <a key={link.label} href={link.href} aria-current={link.href === pathname ? "page" : undefined}>{link.label}</a>);
+  const menu = links.map(link => <a key={link.label} href={link.href} aria-current={link.href === here ? "page" : undefined}>{link.label}</a>);
   useEffect(() => {
     if (!open) return;
     const key = (event: KeyboardEvent) => { if (event.key === "Escape") { setOpen(false); button.current?.focus(); } };

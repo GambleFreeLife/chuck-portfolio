@@ -33,7 +33,7 @@
 .page .h3 { margin:48px 0 16px; }
 .sub { margin:0; color:var(--ink2); }
 .body { margin:12px 0 0; color:var(--ink2); max-width:520px; }
-.fine { margin:12px 0 0; font-size:17px; color:var(--ink2); }
+.fine { max-width:44em; margin:12px 0 0; font-size:17px; color:var(--ink2); }
 
 /* Before and after pairs */
 .pairPhone,.pairDesktop { display:grid; gap:24px; }

@@ -9,8 +9,8 @@ const description = `Websites from ${services[0].price} and Google Ads from ${mo
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/websites" },
-  openGraph: { title, description, url: "/websites", type: "website", images: [{ url: "/home/og.jpg", width: 1200, height: 630, alt: "Websites, Google Ads and videos built to bring in customers. Chuck Baryames, Lansing, Michigan." }] },
-  twitter: { card: "summary_large_image", title, description, images: ["/home/og.jpg"] },
+  openGraph: { title, description, url: "/websites", type: "website", images: [{ url: "/home/og.jpg?v=2", width: 1200, height: 630, alt: "Websites, Google Ads and videos built to bring in customers. Chuck Baryames, Lansing, Michigan." }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/home/og.jpg?v=2"] },
 };
 
 const amount = (price: string) => price.replace(/[^\d.]/g, "");

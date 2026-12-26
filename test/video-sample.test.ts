@@ -57,7 +57,7 @@ describe("What the video page promises", () => {
   const words = JSON.stringify(offerModule), read = (file: string) => readFileSync(new URL(file, import.meta.url), "utf8");
   it("never says Chuck records the voice", () => assert.doesNotMatch(words, /record the voice/i));
   it("has no long dashes", () => assert.doesNotMatch(words, /\u2014/));
-  it("says when things arrive and when payment is due", () => { assert.match(words, /within 1 business day/); assert.match(words, /pay in full before I start/); });
-  it("ships every picture and video it uses", () => { for (const [, file] of (read("../components/video/VideoPage.tsx") + read("../components/video/HeroLoop.tsx") + read("../app/video/page.tsx")).matchAll(/"(\/(?:video|portfolio)\/[^"]+\.[a-z0-9]+)"/g)) assert.ok(existsSync(new URL(`../public${file}`, import.meta.url)), file); });
+  it("says when things arrive and when payment is due", () => { assert.match(words, /within 1 business day/); assert.match(words, /pay once, in full, before I start/); });
+  it("ships every picture and video it uses", () => { for (const [, file] of (read("../components/video/VideoPage.tsx") + read("../components/video/Showreel.tsx") + read("../app/video/page.tsx")).matchAll(/"(\/(?:video|portfolio)\/[^"]+\.[a-z0-9]+)"/g)) assert.ok(existsSync(new URL(`../public${file}`, import.meta.url)), file); });
   it("replaced the old video prices on the homepage", () => { const home = read("../lib/home.ts") + read("../lib/services.ts"); assert.doesNotMatch(home, /\$600|\$400/); assert.match(home, /href: "\/video"/); });
 });

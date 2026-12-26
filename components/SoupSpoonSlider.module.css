@@ -1,0 +1,4 @@
+.figure{display:grid;gap:10px}
+.figure .slider{border-radius:20px;aspect-ratio:780/980;box-shadow:0 0 0 1px rgb(0 0 0/.08),0 32px 64px -32px rgb(8 14 60/.5)}
+.figure figcaption{font-size:16px}
+@media(min-width:701px){.figure .slider{aspect-ratio:1409/774}}

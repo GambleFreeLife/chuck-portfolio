@@ -7,13 +7,13 @@ export function HomeInteractions() {
     getLeadContext();
     const hero = document.querySelector("section.hero"), audit = document.getElementById("audit");
     // The bar at the bottom of a phone steps aside for the forms and the buy buttons.
-    const covered = document.querySelectorAll("#audit, #start, #prices"), showing = new Set<Element>();
+    const covered = document.querySelectorAll("#audit, #start, #prices, [data-own-button]"), showing = new Set<Element>();
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (entry.target === hero) document.body.classList.toggle("show-sticky-cta", !entry.isIntersecting);
         else { showing[entry.isIntersecting ? "add" : "delete"](entry.target); document.body.classList.toggle("audit-in-view", showing.size > 0); }
       }
-    });
+    }, { rootMargin: "-66px 0px 0px" }); // Under the menu doesn't count as showing.
     if (hero) observer.observe(hero); covered.forEach(section => observer.observe(section));
     function trackClick(event: MouseEvent) {
       if (!(event.target instanceof Element)) return;

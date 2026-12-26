@@ -9,9 +9,9 @@
 .handle { position:absolute; inset:0; z-index:3; pointer-events:none; transform:translateX(var(--pos)); will-change:transform; }
 .handle::before { content:""; position:absolute; top:0; bottom:0; left:-1px; width:2px; background:#fff; box-shadow:0 0 0 1px rgba(0,0,0,.18), 0 0 18px rgba(0,0,0,.35); }
 .knob { position:absolute; top:50%; left:0; width:48px; height:48px; transform:translate(-50%,-50%); display:grid; place-items:center; border-radius:50%; background:#fff; color:#17181a; box-shadow:0 6px 22px rgba(0,0,0,.35), 0 0 0 4px rgba(255,255,255,.28); }
-.tag { position:absolute; top:12px; z-index:2; padding:4px 12px; border-radius:999px; font-size:16px; line-height:1.2; font-weight:600; pointer-events:none; transition:opacity .2s ease; }
-.tagBefore { left:12px; background:#b4483a; color:#fff; }
-.tagAfter { right:12px; background:#17704a; color:#fff; }
+.tag { position:absolute; bottom:16px; z-index:2; padding:4px 12px; border-radius:999px; font-size:16px; line-height:1.2; font-weight:600; pointer-events:none; transition:opacity .2s ease; }
+.tagBefore { right:calc(100% + 10px); background:#b4483a; color:#fff; }
+.tagAfter { left:10px; background:#17704a; color:#fff; }
 .hidden { opacity:0; }
 .range { position:absolute; left:50%; top:50%; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }
 .root:has(.range:focus-visible) .knob { outline:3px solid #ffc233; outline-offset:3px; }

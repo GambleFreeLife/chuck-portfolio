@@ -1,0 +1,24 @@
+.board{display:grid;gap:24px;width:100%;padding:24px 20px;border-radius:20px;background:var(--navy);color:#fff}
+.board.board p{color:inherit;max-width:none}
+.board.board .who{font-size:17px;line-height:1.35;color:#d5d9ea}.who strong{display:block;color:#fff;font-size:20px;font-weight:600}
+.main{display:grid;gap:12px}
+.big{display:flex;align-items:center;gap:16px}.big strong{font-size:72px;font-weight:500;letter-spacing:-.055em;line-height:.9;color:var(--gold)}
+.big span{font-size:20px;font-weight:600;line-height:1.25}.big small{display:block;margin-top:2px;font-size:17px;font-weight:400;color:#d5d9ea}
+.rate{display:grid;gap:12px}.rate>p{font-weight:600}.rate dl{display:grid;gap:10px}
+.rate dl>div{display:grid;gap:2px}.rate dt{font-size:16px;color:#d5d9ea}.rate dd{display:flex;align-items:center;gap:12px;margin:0;padding-right:64px}
+.rate i{display:block;height:20px;border-radius:4px;background:var(--gold)}.rate dl>div+div i{background:rgb(255 255 255/.45)}.rate b{margin-right:-64px;font-weight:600}
+.fact{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding-top:20px;border-top:1px solid rgb(255 255 255/.2)}.fact strong{font-size:40px;font-weight:500;letter-spacing:-.04em;line-height:1}
+.second{display:grid;gap:12px;padding-top:20px;border-top:1px solid rgb(255 255 255/.2)}
+.pair{display:grid;grid-template-columns:auto 1fr;gap:24px}.pair strong{display:block;font-size:40px;font-weight:500;letter-spacing:-.04em;line-height:1.1}
+.board.board .note{font-size:16px;line-height:1.45;color:#d5d9ea}
+.second{scroll-margin-top:96px}
+.short{gap:16px;aspect-ratio:1400/766;align-content:center;padding:12px 20px}
+@media(max-width:699px){.short .rate{display:none}.short .big strong{font-size:72px}}
+
+@media(min-width:900px){
+  .board{padding:40px;gap:24px}.who strong{font-size:24px}
+  .big strong{font-size:128px}.big span{font-size:24px}.big small{font-size:18px}
+  .short{padding:24px 48px;gap:32px}
+  .board:not(.short){grid-template-columns:4fr 4fr 3fr;gap:40px 64px;padding:48px;align-items:start}
+  .board:not(.short) .fact{display:grid;gap:4px;padding:0;border:0}.fact strong{font-size:56px}.second{grid-column:1/-1;grid-template-columns:4fr 7fr;gap:64px;padding-top:32px;align-items:center}.pair{gap:56px}.pair strong{font-size:56px}.note{grid-column:1/-1}
+}

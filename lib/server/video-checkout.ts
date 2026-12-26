@@ -29,7 +29,7 @@ export function checkoutFor(pack: VideoPackage, origin: string, context: LeadCon
       price_data: {
         currency: "usd",
         unit_amount: pack.cents,
-        product_data: { name: `One Prompt Video: ${packageName(pack)}`, description: `Up to ${maxSeconds} seconds each, with a script, AI voice, captions and one round of changes.` },
+        product_data: { name: `One Prompt Video: ${packageName(pack)}`, description: `Up to ${maxSeconds} seconds${pack.videos > 1 ? " each" : ""}, with a script, AI voice, music, captions and one round of changes.` },
       },
     }],
     custom_fields: [{ key: ideaField, type: "text", label: { type: "custom", custom: "Your idea, or a link to your clip" }, text: { maximum_length: 255 } }],

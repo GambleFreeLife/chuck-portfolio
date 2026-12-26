@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: [
       {
-        url: "/home/og.jpg",
+        url: "/home/og.jpg?v=2",
         width: 1200,
         height: 630,
         alt: "Websites, Google Ads and videos built to bring in customers. Chuck Baryames, Lansing, Michigan.",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/home/og.jpg"],
+    images: ["/home/og.jpg?v=2"],
   },
 };
 

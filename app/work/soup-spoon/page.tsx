@@ -15,7 +15,7 @@ import styles from "./page.module.css";
 /* ------------------------------------------------------------------
    Results stay hidden until the client approves them. A value left as null is not shown.
    Website scores and the checks list live in lib/soup-spoon.ts and are public, re-checkable facts.
-   The Google Ads lead count is public as of Dec 14, 2026 (Chuck cleared conversion counts).
+   The Google Ads lead count is public as of Dec 26, 2026 (Chuck asked for it on the site).
    Quote-request counts, bookings and anything in dollars still wait for the client's OK.
    ------------------------------------------------------------------ */
 const RESULTS = {
@@ -104,7 +104,6 @@ export default function SoupSpoonCaseStudy() {
 
   const adsTiles = [
     a.trackedLeads !== null && { value: fmt(a.trackedLeads), label: "catering leads recorded in Google Ads" },
-    a.trackedLeads !== null && { value: fmt(soupSpoonLeads.before), label: "recorded before the page and the tracking were rebuilt" },
   ].filter(Boolean) as { value: string; label: string }[];
 
   const cateringTiles = [
@@ -221,7 +220,7 @@ export default function SoupSpoonCaseStudy() {
           <section className={styles.section}>
             <div className={styles.wrap}>
               <h2 className={styles.h2}>The results</h2>
-              {adsTiles.length > 0 && <><h3 className={styles.h3}>Google Ads, {a.period}</h3><Tiles items={adsTiles} /><p className={styles.fine}>A lead here is a conversion Google Ads recorded after an ad click, such as a catering quote request. A lead isn’t a booking, and the restaurant counts those.</p></>}
+              {adsTiles.length > 0 && <><h3 className={styles.h3}>Google Ads, {a.period}</h3><Tiles items={adsTiles} /><p className={styles.fine}>These are 38 quote forms and 3 taps to call, recorded by Google Ads after an ad click. A lead isn’t a catering booking. The restaurant counts those.</p></>}
               {cateringTiles.length > 0 && <><h3 className={styles.h3}>Catering, {c.period}</h3><Tiles items={cateringTiles} /></>}
               {websiteTiles.length > 0 && <><h3 className={styles.h3}>Website, {w.period}</h3><Tiles items={websiteTiles} /><p className={styles.fine}>A click on Order isn’t a finished order. Toast counts the orders.</p></>}
               {TESTIMONIAL && <blockquote className={styles.quote}><p>“{TESTIMONIAL.quote}”</p><cite>{TESTIMONIAL.name}, {TESTIMONIAL.role}</cite></blockquote>}
@@ -233,7 +232,7 @@ export default function SoupSpoonCaseStudy() {
           <div className={`${styles.wrap} ${styles.twoCol}`}>
             <div>
               <h2 className={styles.h2}>After launch</h2>
-              <p className={styles.body}>Launch comes with 30 days of fixes, a results report at day 30, and how-to videos for changing the menu and hours. After that, an optional monthly plan covers Google Ads, updates and a one-page monthly report.</p>
+              <p className={styles.body}>The staff change the menu, prices and hours themselves. Clicks on Order, Reserve, Call and Directions are counted in Google Analytics, so the restaurant can see what people use.</p>
             </div>
             <div>
               <h2 className={styles.h2}>Who built it</h2>
