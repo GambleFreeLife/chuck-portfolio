@@ -76,6 +76,7 @@ export const questions = [
   { q: "Is it made with AI?", a: "Yes. I use AI tools for the pictures, the motion and the voice. I plan each video, put it together and check it before you see it. If a site needs an AI label on it, I’ll tell you." },
   { q: "Do I have to be on camera?", a: "No. You never have to show your face or record your voice." },
   { q: "Can you use my logo, photos or clips?", a: "Yes, for the same price. When you pay, paste a link to them with your idea, or email them to me after. If you already have a rough clip, I can cut it, clean up the sound and add captions." },
+  { q: "Can you turn a recording into a cartoon?", a: `Yes. Send any audio or video with clear enough words to follow, and I’ll build the pictures around it. Up to ${maxSeconds} seconds costs the same as any other video. If you want something longer, like the goose cartoon, email me and I’ll give you a price first. Please only send recordings you’re allowed to use.` },
   { q: "Is music included, and can I use the video in ads?", a: "Yes. The music and the voice are cleared for posts and paid ads online. They aren’t cleared for TV, radio or film, so tell me first if you need that." },
   { q: "Can I keep the video, and can they all match?", a: "Yes. It’s yours to post, share and run as an ad for as long as you like. If you buy a pack, I can keep the same voice and style in every one." },
   { q: "Do I have to get the free sample first?", a: "No. You can buy right away. The sample is there if you want to see my work on your own idea before you pay." },

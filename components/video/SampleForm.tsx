@@ -11,8 +11,8 @@ import s from "./VideoPage.module.css";
 
 type Step = "idea" | "details" | "done";
 const ask = {
-  idea: { label: "Make a video about", placeholder: "our sale, or why cats purr", other: "I have a clip instead" },
-  clip: { label: "Paste a link to your clip", placeholder: "drive.google.com/your-clip", other: "I have an idea instead" },
+  idea: { label: "Make a video about", placeholder: "our sale, or why cats purr", other: "I have audio or video instead" },
+  clip: { label: "Paste a link to your audio or video", placeholder: "drive.google.com/your-clip", other: "I have an idea instead" },
 } as const;
 
 /** What "Get one like this" puts in the box, to be swapped for a real idea. */
@@ -38,9 +38,11 @@ export function SampleForm({ location }: { location: "hero" | "end" }) {
   // "Get one like this" in the player starts the form off with that video, here or from the homepage.
   useEffect(() => {
     if (location !== "end") return;
+    const toClip = () => { setKind("clip"); setStep(now => now === "done" ? now : "idea"); setIdea(""); setError(""); };
     const like = (id: unknown) => {
       const film = typeof id === "string" ? findFilm(id) : undefined;
-      if (film) { setKind("idea"); setStep(now => now === "done" ? now : "idea"); setIdea(`${starter}, in the style of “${film.title}”`); }
+      if (film?.wide) toClip();
+      else if (film) { setKind("idea"); setStep(now => now === "done" ? now : "idea"); setIdea(`${starter}, in the style of “${film.title}”`); }
     };
     const fromPlayer = (event: Event) => like((event as CustomEvent).detail);
     const url = new URL(window.location.href);
@@ -93,7 +95,7 @@ export function SampleForm({ location }: { location: "hero" | "end" }) {
         <button type="submit" className={site.main}>Get my free sample</button>
       </div>
       {problem}
-      <p className={s.note}><span>{offer.promise}</span><button type="button" className={s.swap} onClick={swap}>{ask[kind].other}</button></p>
+      <p className={s.note}><span>{offer.promise}{kind === "clip" && <> No link? Email the file to <a href="mailto:chuck@chuckbaryames.com" data-track="email_click" data-location={`sample_${location}`}>chuck@chuckbaryames.com</a>.</>}</span><button type="button" className={s.swap} onClick={swap}>{ask[kind].other}</button></p>
     </> : <div className={s.details} ref={details} tabIndex={-1}>
       <p className={s.chosen}><span>{ask[kind].label} <strong>{idea.trim()}</strong></span><button type="button" className={s.swap} onClick={() => { setError(""); setStep("idea"); }}>Change it</button></p>
       <fieldset><legend>What’s this video for?</legend><div className={s.choices}>{Object.entries(purposes).map(([value, label]) => <label key={value}><input type="radio" name={id("purpose")} value={value} checked={purpose === value} onChange={() => { setPurpose(value as Purpose); setError(""); }} /><span>{label}</span></label>)}</div></fieldset>

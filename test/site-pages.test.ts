@@ -5,7 +5,7 @@ import { proof } from "../lib/ad-results.ts";
 import { choices, work } from "../lib/home.ts";
 import { movedSection } from "../lib/legacy-links.ts";
 import { formChoice, monthly, serviceChoices, services } from "../lib/services.ts";
-import { films, making, reel, reelPart } from "../lib/video-films.ts";
+import { clip, films, making, reel, reelPart, tall } from "../lib/video-films.ts";
 import { dollars, packages } from "../lib/video-offer.ts";
 import { more } from "../lib/websites.ts";
 
@@ -55,6 +55,9 @@ describe("The videos on the site", () => {
       assert.ok(times.length > 0, film.id); let last = 0;
       for (const [start, end] of times) { assert.ok(start >= last && end > start, `${film.id} at ${start}`); last = start; }
     }
+  });
+  it("shows the recording next to the cartoon made from it, and keeps wide videos out of the wall of tall ones", () => {
+    assert.ok(films.find(film => film.id === clip.film)?.wide); assert.ok(tall.length && tall.every(film => !film.wide)); assert.ok(existsSync(`public${clip.sent.src}`));
   });
   it("that the homepage and the reel ask for are really there", () => { for (const id of [...work.videos.show, ...reel.parts.map(([id]) => id), making.film]) assert.ok(films.some(film => film.id === id), id); });
   it("match the idea shown at each moment of the reel", () => { reel.parts.forEach(([, start], index) => { assert.equal(reelPart(start), index); assert.equal(reelPart(start + .5), index); }); assert.equal(reelPart(reel.seconds), reel.parts.length - 1); });

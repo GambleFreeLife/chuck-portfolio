@@ -6,6 +6,7 @@ import { making } from "@/lib/video-films";
 import { credits, dollars, ending, gallery, maker, offer, packageName, packages, prices, questions, refund, refundShort, savings } from "@/lib/video-offer";
 import { BuyButton } from "./BuyButton";
 import { CheckoutNote } from "./CheckoutNote";
+import { Clip } from "./Clip";
 import { FilmWall } from "./FilmWall";
 import { Icon } from "./Icon";
 import { Making } from "./Making";
@@ -26,6 +27,8 @@ export function VideoPage() {
         <div className={s.show}><Showreel /></div>
         <div className={s.try} data-own-button><SampleForm location="hero" /><a className={`${site.go} ${s.priceLink}`} href="#prices" data-track="cta_click" data-label="see prices" data-location="hero">Ready to buy? Videos start at {from}</a></div>
       </div></section>
+
+      <section className={site.tint} id="clip"><div className={site.wrap}><Clip /></div></section>
 
       <section className={s.dark} id="work"><div className={site.wrap}>
         <div className={site.say}><h2>{gallery.title}</h2><p>{gallery.text}</p></div>

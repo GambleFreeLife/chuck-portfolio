@@ -19,7 +19,7 @@ export function checkIdea(kind: SampleKind, value: unknown): { ok: true; idea: s
     const url = new URL(/^https?:\/\//i.test(idea) ? idea : `https://${idea}`);
     if (!/^https?:$/.test(url.protocol) || url.username || url.password || !url.hostname.includes(".")) throw new Error("Not a link");
     return { ok: true, idea: url.toString() };
-  } catch { return { ok: false, error: "Paste a link to your clip, like one from Google Drive or Dropbox." }; }
+  } catch { return { ok: false, error: "Paste a link to your audio or video, like one from Google Drive or Dropbox." }; }
 }
 
 export function checkSampleRequest(value: Record<string, unknown>): Result {

@@ -52,7 +52,7 @@ export function Theater({ here = false }: { here?: boolean }) {
   }
 
   return <dialog ref={dialog} className={s.theater} aria-label={film ? `Video: ${film.title}` : "Video"} onClose={closed} onClick={event => { if (event.target === dialog.current) dialog.current?.close(); }}>
-    {film && <><div className={s.top}><button type="button" className={s.close} onClick={() => dialog.current?.close()}>Close</button></div><div className={s.player}>
+    {film && <><div className={s.top}><button type="button" className={s.close} onClick={() => dialog.current?.close()}>Close</button></div><div className={s.player} data-wide={film.wide}>
       <video key={film.id} ref={video} controls playsInline preload="metadata" poster={film.poster} aria-label={film.title}><source src={film.src} type="video/mp4" /><track kind="captions" src={film.captions} srcLang="en" label="English" /></video>
       <div className={s.move}><button type="button" onClick={() => move(-1)}>Previous</button><button type="button" onClick={() => move(1)}>Next video</button></div>
       <a className={`${site.main} ${s.choose}`} href={here ? "#start" : `/video?like=${film.id}#start`} data-track="cta_click" data-label="free sample" data-location="player" onClick={choose}>Get one like this</a>
