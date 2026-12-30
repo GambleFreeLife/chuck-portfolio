@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Instrument_Serif, Outfit } from "next/font/google";
 import "./globals.css";
 import { PortfolioAnalytics } from "@/components/PortfolioAnalytics";
+import { sharePicture } from "@/lib/site";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -22,22 +23,15 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://chuckbaryames.com"),
-  title: "Chuck Baryames | Websites and Marketing for Michigan Businesses",
+  title: "Chuck Baryames | Websites and Marketing for Small Businesses",
   description:
-    "Websites, Google Ads, email and short video for Michigan service businesses. Get 3 free fixes for your website. Websites from $550.",
+    "Websites, Google Ads, email and short video for small businesses anywhere in the US. Get 3 free fixes for your website. Websites from $550.",
   openGraph: {
-    images: [
-      {
-        url: "/home/og.jpg?v=2",
-        width: 1200,
-        height: 630,
-        alt: "Websites, Google Ads and videos built to bring in customers. Chuck Baryames, Lansing, Michigan.",
-      },
-    ],
+    images: [sharePicture],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/home/og.jpg?v=2"],
+    images: [sharePicture.url],
   },
 };
 

@@ -1,0 +1,19 @@
+/* What the restaurant and Lansing pages add to WebsitesPage.module.css. */
+.needs{display:grid;gap:24px;margin-top:32px}.needs li{display:grid;gap:8px;align-content:start;padding-top:20px;border-top:3px solid var(--blue)}.needs p{color:var(--soft);max-width:34em}
+.shots{display:grid;gap:32px;margin-top:40px}.shots figure{display:grid;gap:12px;align-content:start}.shots img{width:100%;border-radius:20px;box-shadow:0 0 0 1px rgb(0 0 0/.08),0 24px 48px -28px rgb(8 14 60/.5)}.shots figcaption{color:var(--soft);max-width:34em}
+.catering{display:grid;gap:40px;align-items:center}.catering .phones{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px}.phones img{width:100%;border-radius:20px}
+.lead{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;margin-top:12px}.lead strong{font-size:88px;font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--gold)}.lead b{font-size:24px;font-weight:500;line-height:1.2;color:#fff}.lead small{grid-column:1/-1;font-size:17px;line-height:1.5;max-width:30em}
+.prices article{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:baseline;padding:24px 0;border-top:1px solid var(--line)}.prices article p:not(.price){grid-column:1/-1;color:var(--soft);max-width:34em}.prices article a{grid-column:1/-1;justify-self:start}
+.price{font-size:32px;font-weight:500;letter-spacing:-.035em;line-height:1}
+.note{padding-top:24px;border-top:1px solid var(--line);color:var(--soft);max-width:38em}
+.shot{display:grid;gap:12px}.shot a{display:block;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px rgb(0 0 0/.08),0 32px 64px -32px rgb(8 14 60/.5)}.shot :is(picture,img){display:block;width:100%}.shot figcaption{font-size:17px;font-weight:500}
+.compare{margin-top:32px}
+.numbers{margin-top:32px}
+@media(min-width:701px){.shots{grid-template-columns:1fr 1fr;gap:24px}}
+@media(min-width:900px){
+  .needs{grid-template-columns:repeat(4,1fr);gap:32px;margin-top:48px}.shots{gap:32px;margin-top:64px}
+  .catering{grid-template-columns:6fr 5fr;gap:64px}.lead strong{font-size:128px}.catering .phones{gap:20px;justify-self:end}
+  .prices article{padding:28px 0}.prices article:first-child{padding-top:0;border-top:0}
+  .compare,.numbers{margin-top:48px}
+}
+@media(max-width:700px){.shot :is(picture,img){aspect-ratio:4/5;object-fit:cover;object-position:top}}

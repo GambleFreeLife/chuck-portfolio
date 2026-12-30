@@ -4,7 +4,7 @@ import { dollars, packages } from "./video-offer.ts";
 // Every word on the homepage.
 export const home = {
   headline: "Websites, Google Ads and videos built to bring in customers.",
-  about: "I run marketing for my family’s 11 dry cleaning stores around Lansing, Michigan. I can do the same for you.",
+  about: "I run marketing for my family’s 11 dry cleaning stores in Michigan. I can do the same for your business, wherever you are.",
   promise: "Three fixes by email, within 2 business days. No call.",
 };
 
@@ -19,8 +19,8 @@ export const choices = [
 
 export const work = {
   title: "See the difference",
-  site: { name: "Soup Spoon Cafe, Lansing", text: "On a phone, the old website opened with one button. On the new one people can order, reserve, call or get directions right away.", link: "See the full project", href: "/work/soup-spoon" },
-  videos: { title: "Videos that look like a studio made them", text: "Ads for two Lansing businesses, and Shorts for channels that never show a face.", link: "See every video", href: "/video", show: ["suit", "saturn", "sun", "soup"] },
+  site: { name: "Soup Spoon Cafe", text: "On a phone, the old website opened with one button. On the new one people can order, reserve, call or get directions right away.", link: "See the full project", href: "/work/soup-spoon" },
+  videos: { title: "Videos that look like a studio made them", text: "Ads for a restaurant and a dry cleaner, and Shorts for channels that never show a face.", link: "See every video", href: "/video", show: ["suit", "saturn", "sun", "soup"] },
 };
 
 export const me = {

@@ -1,7 +1,7 @@
 // Every word on /websites that isn't a price. Prices live in lib/services.ts.
 export const intro = {
-  title: "Websites and Google Ads for local businesses",
-  text: "Get found on Google, then turn those visits into calls, bookings and orders. I write it, build it and set up the tracking myself.",
+  title: "Small business website design and Google Ads",
+  text: "I work with businesses anywhere in the US. Get found on Google, then turn those visits into calls, bookings and orders. I write it, build it and set up the tracking myself.",
 };
 
 export const pricing = {
@@ -23,7 +23,7 @@ export const ads = {
 
 export const results = {
   title: "Google’s own scores, before and after",
-  text: "I redesigned the Soup Spoon Cafe website in Lansing. These are Google’s checks, so anyone can run them again.",
+  text: "I redesigned the Soup Spoon Cafe website. These are Google’s checks, so anyone can run them again.",
   link: "See the full Soup Spoon project",
 };
 
@@ -35,10 +35,12 @@ export const more = {
     { id: "recovery", name: "Bet on Recovery", text: "My own project, for people who want to stop gambling. I designed, wrote and built all of it.", href: "https://betonrecovery.org/",
       wide: { src: "/portfolio/20261004/recovery-desktop.webp", width: 1200, height: 833 }, narrow: { src: "/portfolio/20261004/recovery-mobile.webp", width: 390, height: 844 }, alt: "The Bet on Recovery website" },
   ],
+  restaurants: { text: "Run a restaurant?", link: "See what I build for restaurants", href: "/restaurant-website-design" },
   video: { text: "I make videos too.", link: "See my videos", href: "/video" },
 };
 
 export const questions = [
+  { q: "Do I have to be near you?", a: "No. I’m in Lansing, Michigan, and I work with businesses anywhere in the US. We can do all of it by email, and you see the site before it goes live." },
   { q: "What do I get with the free website review?", a: "Three things I’d fix on your website, sent by email within 2 business days. There’s no call, and you don’t have to hire me. Making the fixes is separate." },
   { q: "Will a new website guarantee more customers?", a: "No, and nobody can honestly promise that. Your offer, your reviews and how fast you follow up all matter too. I can make it easier to contact you, and set up tracking so we can see what happens." },
   { q: "What do you need from me?", a: "A few details about your business, access to the accounts we’ll use, and any photos or logos you want on the site. I write the words." },

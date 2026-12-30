@@ -9,6 +9,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { monthly, primaryCta, services } from "@/lib/services";
 import { ads, intro, more, pricing, questions, results } from "@/lib/websites";
 import site from "@/components/site/site.module.css";
+import { Questions } from "./Questions";
 import s from "./WebsitesPage.module.css";
 
 export function WebsitesPage() {
@@ -54,13 +55,11 @@ export function WebsitesPage() {
       <section id="more-work"><div className={site.wrap}>
         <h2>{more.title}</h2>
         <div className={s.more}>{more.items.map(item => <article key={item.id}><a className={s.shot} href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${item.name}`} data-track="case_study_click" data-project={item.id} data-location="work_picture"><ArtPicture wide={item.wide} narrow={item.narrow} alt={item.alt} wideSizes="(max-width: 1312px) 44vw, 570px" narrowSizes="92vw" /></a><h3>{item.name}</h3><p>{item.text}</p><a className={site.go} href={item.href} target="_blank" rel="noopener noreferrer" data-track="case_study_click" data-project={item.id} data-location="work">Visit the site</a></article>)}</div>
-        <p className={s.small}>{more.video.text} <a href={more.video.href} data-track="cta_click" data-label="see videos" data-location="work">{more.video.link}</a></p>
+        <p className={s.small}>{more.restaurants.text} <a href={more.restaurants.href} data-track="cta_click" data-label="see restaurants" data-location="work">{more.restaurants.link}</a></p>
+        <p className={s.plain}>{more.video.text} <a href={more.video.href} data-track="cta_click" data-label="see videos" data-location="work">{more.video.link}</a></p>
       </div></section>
 
-      <section className={site.tint} id="faq"><div className={`${site.wrap} ${site.split}`}>
-        <h2>Questions</h2>
-        <div className={s.questions}>{questions.map(item => <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}</div>
-      </div></section>
+      <Questions items={questions} tint />
 
       <ReviewSection />
     </main>
